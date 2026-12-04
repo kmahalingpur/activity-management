@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f3f7f6;
+  --foreground: #10221f;
+  --card: rgba(255, 255, 255, 0.78);
+  --card-solid: #ffffff;
+  --muted: #5b716c;
+  --border: rgba(16, 34, 31, 0.08);
+  --accent: #0f766e;
+  --accent-strong: #0d5c56;
+  --accent-soft: #d9f3ef;
+  --accent-glow: rgba(15, 118, 110, 0.18);
+  --ring: #14b8a6;
+  --surface: rgba(255, 255, 255, 0.55);
+  --danger: #dc2626;
+  --warning: #d97706;
+  --success: #059669;
+}
+
+.dark {
+  --background: #071412;
+  --foreground: #e8f5f2;
+  --card: rgba(17, 32, 29, 0.82);
+  --card-solid: #11201d;
+  --muted: #9db5af;
+  --border: rgba(232, 245, 242, 0.1);
+  --accent: #2dd4bf;
+  --accent-strong: #5eead4;
+  --accent-soft: #134e4a;
+  --accent-glow: rgba(45, 212, 191, 0.2);
+  --ring: #2dd4bf;
+  --surface: rgba(17, 32, 29, 0.7);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card-solid);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-ring: var(--ring);
+}
+
+* {
+  border-color: var(--border);
+}
+
+body {
+  min-height: 100dvh;
+  color: var(--foreground);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  background-color: var(--background);
+  background-image:
+    radial-gradient(900px 480px at 8% -8%, #c7efe8 0%, transparent 55%),
+    linear-gradient(180deg, #f7fbfa 0%, #eef4f2 100%);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--foreground);
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  opacity: 1;
+}
+
+/* Native date picker: hide browser icon; we render our own Calendar button */
+input[type="date"].date-field {
+  color-scheme: light;
+  appearance: none;
+  -webkit-appearance: none;
+  min-width: 0;
+  max-width: 100%;
+  /* Leave room for custom calendar button; avoid text/icon clash on iOS */
+  padding-right: 2.75rem;
+}
+
+input[type="date"].date-field::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  /* Keep indicator only over the text area, not the custom button */
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  right: 2.75rem;
+  width: auto;
+  height: auto;
+  cursor: pointer;
+  z-index: 1;
+}
+
+input[type="date"].date-field::-webkit-date-and-time-value {
+  text-align: left;
+  margin: 0;
+}
+
+/* iOS Safari often clips / overlaps date text without this */
+input[type="date"].date-field::-webkit-datetime-edit {
+  padding: 0;
+  min-width: 0;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--accent-glow);
+  }
+  50% {
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+
+.animate-rise {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-rise {
+    animation: rise-in 0.28s ease-out both;
+  }
+}
+
+.animate-rise-delay-1,
+.animate-rise-delay-2 {
+  animation: none;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 24px rgba(16, 34, 31, 0.04);
+}
+
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .glass-panel {
+    background: var(--card);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.65) inset,
+      0 8px 24px rgba(16, 34, 31, 0.04);
+  }
+}
+
+.metric-tile {
+  position: relative;
+  overflow: hidden;
+}
+
+.metric-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--accent), #5eead4);
+  border-radius: 999px;
+}
